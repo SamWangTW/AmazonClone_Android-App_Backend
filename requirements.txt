@@ -1,0 +1,81 @@
+# AmazonClone — Requirements
+
+## 1) Goal
+Build an Amazon-like shopping experience with:
+- A product catalog (browse/search/view details)
+- A shopping cart (add/remove/update quantities)
+- Checkout flow that creates an order
+- Order status tracking (payment + shipping lifecycle)
+- A clean Android client (Compose, MVVM, Hilt, Room)
+
+## 2) Primary users
+- Guest user (no login required for MVP)
+- Optional: Authenticated user (future)
+
+## 3) Core user stories (MVP)
+### Catalog
+- As a user, I can see a list of products with title, price, image, and rating.
+- As a user, I can open a product detail page.
+- As a user, I can search products by keyword.
+- As a user, I can filter/sort products (price, rating) (nice-to-have).
+
+### Cart
+- As a user, I can add an item to cart.
+- As a user, I can increase/decrease quantity.
+- As a user, I can remove an item.
+- As a user, I can see cart subtotal.
+
+### Checkout / Orders
+- As a user, I can provide shipping address + choose shipping method.
+- As a user, I can place an order.
+- As a user, I can see my order status and items after placing.
+
+### Payment (MVP: simulated)
+- As a user, payment can succeed/fail based on mock logic.
+- Backend stores a payment record linked to the order.
+
+### Shipping (MVP: simulated)
+- Order enters a shipping lifecycle (CREATED → SHIPPED → DELIVERED).
+- Backend exposes an endpoint to query shipping status.
+
+## 4) Admin / internal stories (nice-to-have)
+- Create/update products (admin)
+- Inventory adjustments
+- Upload product images to S3
+
+## 5) Data & persistence requirements
+- Products stored in DB (or seeded at startup for MVP).
+- Cart stored:
+  - Android: local Room DB for offline-first cart UI
+  - Backend: optional server-side cart endpoints (future)
+- Orders stored in DB with items snapshot (price at purchase time).
+
+## 6) Non-functional requirements
+### Performance
+- Product list endpoint supports pagination.
+- P95 response time goal (local dev): < 300ms for typical reads.
+
+### Reliability / correctness
+- Order creation should be idempotent (support `Idempotency-Key` header).
+- Payment + shipping transitions must be consistent.
+
+### Security
+- MVP: no auth required.
+- Future: JWT auth; user-scoped cart/orders.
+- Never return sensitive payment details.
+
+### Observability
+- Structured logs (request id, order id).
+- Basic health endpoint `/health`.
+
+## 7) Out of scope (for MVP)
+- Real payment provider integration
+- Full Amazon-style recommendations
+- Multi-seller marketplace complexity
+- Returns/refunds
+
+## 8) Definition of done (MVP)
+- Android can: browse products, view details, add to cart, place order, view order detail/status.
+- Backend can: serve product APIs, accept order creation, record payment+shipping status.
+- Local dev: one command brings up DB + backend.
+
