@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: amazonclone-mysql
+    environment:
+      MYSQL_DATABASE: amazonclone
+      MYSQL_USER: amazon
+      MYSQL_PASSWORD: amazon
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306" #your machine:3306 → docker container:3306
+    volumes:
+      - mysql_data:/var/lib/mysql #your machine:3306 → docker container:3306
+
+volumes:
+  mysql_data:
